@@ -332,8 +332,22 @@ This launcher entry will open JupyterLab terminal and execute the defined comman
 
 - ``type`` = ``terminal``
 - ``source``: the command to be executed at startup
-- ``cwd``: The CWD of the terminal. It can be an absolute path or a relative path to the CWD of JupyterLab.
-- ``args`` (Optional): By default the terminal session will be created independently, set ``reuse`` to ``true`` to use the same terminal session.
+- ``cwd`` (Optional): The CWD of the terminal. It can be an absolute path or a path relative to the directory of the configuration file.
+- ``args`` (Optional):
+
+  - ``reuse``: By default the terminal session will be created independently, set it to ``true`` to use the same terminal session. A reused session is not moved: the command runs in whatever directory its shell is currently in.
+  - ``useLauncherCwd``: Set to ``true`` to use the launcher's current working directory when creating a terminal, like the built-in Terminal card. An explicit ``cwd`` takes precedence.
+
+.. warning::
+
+   The configured command runs automatically. With ``useLauncherCwd``, avoid commands that reference relative paths, such as ``bash setup.sh``, when browsing untrusted folders.
+
+.. note::
+
+   ``useLauncherCwd`` follows JupyterLab's built-in Terminal behavior and shares its limitations:
+
+   - At the root folder, the terminal starts in the server's default directory.
+   - If the same relative path exists under the server's working directory, it may take precedence over the corresponding path under ``root_dir``.
 
 
 Running subprocesses manager

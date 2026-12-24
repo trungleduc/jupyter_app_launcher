@@ -15,8 +15,17 @@ export class TerminalFactory implements IPanelFactory<Terminal> {
     const cmd = config.source as string;
     const name = config.title.replace(/\s+/g, '');
     const reuse = (config.args as IDict)?.reuse;
-    const cwd = config.cwd;
     const { themeManager, app } = this.options;
+    // Follow JupyterLab's terminal:create-new path handling.
+    const useLauncherCwd = (config.args as IDict)?.useLauncherCwd === true;
+    const launcherCwd = useLauncherCwd
+      ? (args?.cwd as string | undefined)
+      : undefined;
+    const cwd =
+      config.cwd ??
+      (launcherCwd
+        ? app.serviceManager.contents.localPath(launcherCwd)
+        : undefined);
     const manager = app.serviceManager.terminals;
     const models = await TerminalAPI.listRunning();
     let session;
